@@ -1,0 +1,89 @@
+.hero
+{
+  justify-content: flex-start;
+  min-height: 250px;
+  padding: 40px;
+  background-color: #131c31;
+  background-image: url('../assets/HeroBackground.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+}
+
+.heroTitle
+{
+    max-width: 600px;
+    margin: 0;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.heroDesc
+{
+    max-width: 420px;
+    max-width: 500px;
+    margin: 0;
+    margin-bottom: 20px;
+    color: #94a3b8;
+    font-size: 17px;
+
+}
+
+.heroBtn
+{
+    padding: 14px 28px;
+    background-color: #8b5cf6;
+    border-radius: 10px;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.heroBtn:hover{
+    background-color: #7c3aed;
+}
+
+
+@media (max-width: 768px) {
+
+  .hero {
+    padding: 30px 20px;
+  }
+
+  .heroTitle {
+    font-size: 48px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 25px 15px;
+    min-height: 220px;
+  }
+
+  .heroTitle {
+    font-size: 36px;
+  }
+
+  .heroDesc {
+    font-size: 15px;
+  }
+
+  .heroBtn {
+    width: 100%;
+    max-width: 220px;
+  }
+
+}
+
+
+

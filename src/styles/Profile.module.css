@@ -1,0 +1,310 @@
+.profileContainer {
+  min-height: 100vh;
+  background: #050b14;
+  padding: 25px 15px;
+}
+
+.profileWrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 18px;
+}
+
+.sidebar {
+  width: 240px;
+  background: #0b1324;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menuBtn,
+.activeMenu,
+.logoutBtn {
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.activeMenu {
+  background: #7c3aed;
+}
+
+.menuBtn:hover {
+  background: rgba(124, 58, 237, 0.15);
+}
+
+.logoutBtn {
+  color: #ff5f5f;
+  margin-top: auto;
+}
+
+.logoutBtn:hover {
+  background: rgba(255, 95, 95, 0.12);
+}
+
+.profileContent {
+  flex: 1;
+  background: #0b1324;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.profileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.profileLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.imageWrapper {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.imageWrapper:hover {
+  transform: scale(1.05);
+}
+
+.profileImage {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  border: 3px solid rgba(255,255,255,0.25);
+
+  box-shadow:
+    0 0 10px rgba(255,255,255,0.15),
+    0 0 20px rgba(255,255,255,0.08);
+}
+
+.defaultProfile {
+  font-size: 80px;
+  color: #8b5cf6;
+  transition: all 0.3s ease;
+}
+
+.profileLeft h2 {
+  color: white;
+  margin-bottom: 4px;
+  font-size: 1.3rem;
+}
+
+.profileLeft p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.editBtn {
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: #7c3aed;
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 10px;
+
+  transition: all 0.3s ease;
+}
+
+.editBtn:hover {
+  transform: translateY(-2px);
+}
+
+.infoCard {
+  margin-top: 18px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 14px 18px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+}
+
+.infoRow span {
+  color: #94a3b8;
+  width: 140px;
+  min-width: 140px;
+  font-weight: 500;
+}
+
+.infoRow p {
+  color: white;
+  flex: 1;
+}
+
+.infoRow input {
+  flex: 1;
+  max-width: 350px;
+
+  background: #111b31;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+
+  color: white;
+
+  padding: 9px 12px;
+
+  border-radius: 10px;
+
+  outline: none;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-top: 18px;
+}
+
+.statCard {
+  background: #111b31;
+
+  border-radius: 12px;
+
+  padding: 18px;
+
+  text-align: center;
+
+  border: 1px solid rgba(139,92,246,0.1);
+
+  transition: all 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+
+  border: 1px solid rgba(139,92,246,0.4);
+
+  box-shadow: 0 0 20px rgba(139,92,246,0.12);
+}
+
+.statCard h3 {
+  color: white;
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.statCard p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.profileFooter {
+  margin-top: 18px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 992px) {
+  .profileWrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .profileHeader {
+    flex-direction: column;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .profileLeft {
+    flex-direction: column;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .infoRow span {
+    width: auto;
+    min-width: auto;
+  }
+
+  .infoRow input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .editBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .profileContainer {
+    padding: 15px 10px;
+  }
+
+  .profileContent {
+    padding: 15px;
+  }
+
+  .profileImage {
+    width: 65px;
+    height: 65px;
+  }
+
+  .defaultProfile {
+    font-size: 65px;
+  }
+
+  .profileLeft h2 {
+    font-size: 1.1rem;
+  }
+
+}

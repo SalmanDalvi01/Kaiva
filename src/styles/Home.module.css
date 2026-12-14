@@ -1,0 +1,166 @@
+.productsSection{
+  padding: 5px 40px;
+}
+
+.searchContainer{
+    margin-bottom: 15px;
+}
+
+.searchContainer form{
+  display: flex;
+  gap: 12px;
+}
+
+.searchContainer input{
+  flex: 1;
+  padding: 14px 18px;
+  background-color: #131c31;
+  border: 1px solid #2f3b61;
+  border-radius: 12px;
+  color: white;
+}
+
+.searchContainer input:focus{
+  outline: none;
+  border-color: #7a5cff;
+}
+
+.searchContainer button{
+  padding: 14px 24px;
+  background: #7a5cff;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.filtersContainer{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filtersContainer select{
+  flex: 1;
+  padding: 14px 18px;
+  background-color: #131c31;
+  border: 1px solid #2f3b61;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.filtersContainer select:focus{
+  outline: none;
+  border-color: #7a5cff;
+}
+
+.productsHeader{
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.productsHeader h2{
+  color: white;
+  font-size: 22px;
+  margin: 0;
+}
+
+.productsHeader p{
+  color: #7a5cff;
+  cursor: pointer;
+  margin: 0;
+}
+
+.productsGrid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 45px;
+  row-gap: 20px; 
+}
+
+.pagination{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  top: 90px;
+}
+
+.pagination button{
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #111827;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover{
+  background-color: #7C3AED;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+}
+
+.activePage{
+  background-color: #7C3AED !important;
+  color: white;
+  box-shadow: 0 0 15px rgba(124, 58, 237, 0.5);
+}
+
+
+@media (max-width: 900px) {
+
+  .productsSection {
+    padding: 5px 20px;
+  }
+
+  .productsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .productsSection {
+    padding: 5px 15px;
+  }
+
+  .searchContainer form {
+    flex-direction: column;
+  }
+
+  .searchContainer button {
+    width: 100%;
+  }
+
+  .filtersContainer {
+    flex-direction: column;
+  }
+
+  .productsHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .productsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    top: 50px;
+  }
+
+}
+
+

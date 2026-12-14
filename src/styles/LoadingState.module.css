@@ -1,0 +1,148 @@
+.loadingContainer {
+  min-height: 100vh;
+  background: #050b14;
+
+  background-image: url("../assets/Background.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loadingContent {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+  transform: translateY(-40px);
+}
+
+.loadingContent h2 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.loadingContent p {
+  color: #a1a1aa;
+  margin-bottom: 30px;
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 650px;
+  margin: 25px auto 0;
+}
+
+.skeletonCard {
+  position: relative;
+  overflow: hidden;
+
+  background: #0f1724;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+
+  padding: 15px;
+}
+
+.skeletonCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent
+  );
+
+  animation: shimmer 1.5s infinite;
+}
+
+.skeletonImage {
+  height: 110px;
+  background: #192230;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.skeletonTitle {
+  height: 16px;
+  width: 80%;
+  background: #192230;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.skeletonCategory {
+  height: 14px;
+  width: 60%;
+  background: #192230;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.skeletonPrice {
+  height: 14px;
+  width: 40%;
+  background: #192230;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+
+}
+
+
+
+@media (max-width: 768px) {
+
+  .loadingContainer {
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .skeletonGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .loadingContent {
+    transform: translateY(0);
+  }
+
+  .loadingContent h2 {
+    font-size: 1.5rem;
+  }
+
+  .loadingContent p {
+    font-size: 0.9rem;
+  }
+
+  .skeletonGrid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+  }
+
+  .skeletonImage {
+    height: 140px;
+  }
+
+}

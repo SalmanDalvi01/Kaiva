@@ -1,0 +1,185 @@
+:global(body)
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 20px;
+  background-color: #0f172a;
+  border-bottom: 1px solid #1f2937;
+}
+
+.logo{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+}
+
+.logo img{
+  height: 36px;
+}
+
+.logo h2{
+  margin: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.navLinks{
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  align-items: center;
+}
+
+.navActions{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navActions input{
+  width: 200px;
+  padding: 10px 14px;
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  color: white;
+  outline: none;
+}
+
+
+.navActions input::placeholder{
+  color: #94a3b8;
+}
+
+.navActions button,
+.profileLink {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 50%;
+  background-color: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.navActions button{
+  border: none;
+  color: white;
+}
+
+.navActions div{
+  color: white;
+}
+
+
+.navLinks a {
+  text-decoration: none;
+  color: #94a3b8;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition: 0.3s ease;
+}
+
+.navLinks a:hover {
+  color: white;
+}
+
+.navLinks a.active {
+  color: white;
+}
+
+.profileLink {
+  text-decoration: none;
+  color: white;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background-color: #111827;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.profileLink:hover {
+  color: #8b5cf6;
+}
+
+.logo,
+.logo:hover,
+.logo:visited {
+  text-decoration: none;
+  color: white;
+}
+
+
+
+@media (max-width: 900px) {
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navLinks {
+    gap: 20px;
+  }
+
+  .navActions input {
+    width: 150px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  .logo {
+    justify-content: center;
+  }
+
+  .navLinks {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 0;
+  }
+
+  .navActions {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .navActions input {
+    width: 100%;
+  }
+
+}

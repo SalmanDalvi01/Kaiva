@@ -1,0 +1,99 @@
+.errorContainer {
+  min-height: 100vh;
+  background: #050b14;
+
+  background-image: url("../assets/Background.png");
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.errorContent {
+  text-align: center;
+}
+
+.errorContent h2 {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.errorContent p {
+  color: #9ca3af;
+  max-width: 450px;
+  margin: 15px auto;
+  line-height: 1.6;
+}
+
+.errorContent h1 {
+  font-size: 5rem;
+  margin: 0;
+}
+
+.errorContent button {
+  margin-top: 15px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #7c4dff,
+    #9333ea
+  );
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.errorContent button:hover {
+    background: linear-gradient(
+    90deg,
+    #8b5cf6,
+    #a855f7
+  );
+  transform: translateY(-2px);
+}
+
+.errorContent i {
+  font-size: 5rem;
+  color: #ff4d4f;
+  margin-bottom: 10px;
+
+
+  filter: drop-shadow(
+    0 0 12px rgba(255, 77, 79, 0.3)
+  );
+}
+
+@media (max-width: 600px) {
+
+  .errorContainer {
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .errorContent h1 {
+    font-size: 3.5rem;
+  }
+
+  .errorContent h2 {
+    font-size: 1.5rem;
+  }
+
+  .errorContent p {
+    font-size: 0.9rem;
+  }
+
+  .errorContent button {
+    width: 100%;
+    max-width: 250px;
+  }
+
+}

@@ -1,0 +1,443 @@
+.cartContainer {
+  min-height: calc(100vh - 80px);
+
+  background: #050b14;
+
+  padding: 30px;
+}
+
+.cartCardContainer {
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  background: #0b1220;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 20px;
+
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  color: white;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.header p {
+  color: #8b5cf6;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.header p:hover {
+  color: #a855f7;
+}
+
+.cartWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.cartCard {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: #111827;
+  border: 1px solid #253041;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.cartCard:hover {
+  transform: translateY(-4px);
+  border-color: #475569;
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.04),
+    0 0 20px rgba(139,92,246,0.12);
+}
+
+.imageContainer {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  background: #0b1220;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.productImage {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  transition: 0.3s;
+}
+
+.cartCard:hover .productImage {
+  transform: scale(1.08);
+}
+
+.cartInfo {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.productDetails h3 {
+  color: white;
+  margin: 0 0 6px;
+
+  font-size: 1rem;
+}
+
+.productDetails p {
+  color: #94a3b8;
+
+  margin: 0;
+
+  font-size: 0.85rem;
+}
+
+.priceSection {
+   width: 100px;
+  text-align: center;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 6px 12px;
+  
+}
+
+.quantityControls button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.quantityControls button:hover {
+  color: #a855f7;
+
+  transform: scale(1.15);
+}
+
+.quantityControls span {
+  color: white;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+  color: #ef4444;
+
+  transform: scale(1.15);
+}
+.summaryCard {
+  background: #111827;
+  border: 1px solid #253041;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.summaryCard h2 {
+  color: white;
+
+  margin-bottom: 18px;
+}
+
+.summaryRow,
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+
+  color: white;
+
+  margin-bottom: 12px;
+}
+
+.totalRow {
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding-top: 14px;
+  border-top: 1px solid #253041;
+}
+
+.checkoutBtn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #a855f7
+  );
+  margin-top: 15px;
+transition: all 0.3s ease;
+}
+
+.checkoutBtn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(
+    90deg,
+    #8b5cf6,
+    #c084fc
+  );
+
+  box-shadow:
+    0 0 20px rgba(168,85,247,0.25);
+}
+
+.secureCard {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  background: #111827;
+
+  border: 1px solid #253041;
+
+  border-radius: 16px;
+
+  padding: 16px;
+
+  margin-bottom: 18px;
+
+  color: white;
+}
+
+.secureCard h4 {
+  margin: 0 0 4px;
+}
+
+.secureCard p {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.featureCard {
+  background: #111827;
+  border: 1px solid #253041;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-4px);
+  background: #162033;
+  border-color: #475569;
+  box-shadow:
+    0 0 18px rgba(139,92,246,0.12);
+}
+
+.featureCard h5 {
+  color: white;
+
+  margin-bottom: 6px;
+}
+
+.featureCard p {
+  color: #94a3b8;
+
+  font-size: 0.8rem;
+}
+
+.featureIcon {
+  font-size: 1.4rem;
+  color: #8b5cf6;
+  margin-bottom: 10px;
+}
+
+.secureCard svg {
+  font-size: 1.8rem;
+  color: #8b5cf6;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.emptyCartCard{
+  border: 1px solid #253041;
+  border-radius: 20px;
+  background: #0b1220;
+  margin-bottom: 20px;
+
+  min-height: 380px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.emptyCart{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.emptyCartIcon{
+  width: 100px;
+  height: 100px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: rgba(124,58,237,0.12);
+  border: 1px solid #7c3aed;
+
+  color: #a855f7;
+
+  font-size: 2.5rem;
+
+  margin-bottom: 20px;
+}
+
+.emptyCart h2{
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.emptyCart p{
+  color: #94a3b8;
+
+  max-width: 500px;
+
+  line-height: 1.7;
+
+  margin-bottom: 24px;
+
+  font-size: 1rem;
+}
+
+.shopBtn{
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #a855f7
+  );
+
+  color: white;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.shopBtn:hover{
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 0 20px rgba(124,58,237,0.35);
+}
+
+@media (max-width: 768px) {
+
+  .cartContainer {
+    padding: 15px;
+  }
+
+  .cartInfo {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .priceSection {
+    width: auto;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 480px) {
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .cartCard {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .cartInfo {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .quantityControls {
+    width: fit-content;
+  }
+
+  .emptyCart h2 {
+    font-size: 1.5rem;
+  }
+
+  .emptyCart p {
+    font-size: 0.9rem;
+  }
+
+}

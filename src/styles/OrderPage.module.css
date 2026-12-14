@@ -1,0 +1,301 @@
+.orderContainer {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #050b14;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.orderCard {
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(8, 18, 45, 0.95),
+    rgba(4, 10, 25, 0.95)
+  );
+  border: 1px solid rgba(128, 90, 255, 0.35);
+  box-shadow: 0 0 40px rgba(111, 66, 255, 0.15);
+}
+
+.successIcon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #7c3aed
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 56px;
+  color: white;
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+}
+
+.orderCard h1 {
+  text-align: center;
+  color: white;
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.orderCard > p {
+  text-align: center;
+  color: #a0aec0;
+  margin-bottom: 35px;
+  font-size: 1.05rem;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(10, 20, 40, 0.8);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.summaryGrid div {
+  text-align: center;
+}
+
+.summaryGrid svg {
+  color: #8b5cf6;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.summaryGrid h4 {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.summaryGrid p {
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.deliveryBanner {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(24, 32, 58, 0.8);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  color: white;
+}
+
+.deliveryBanner svg {
+  color: #8b5cf6;
+  font-size: 22px;
+}
+
+.viewOrderBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 30px auto;
+
+  padding: 15px 40px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #7c3aed,
+    #9f67ff
+  );
+
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.viewOrderBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+}
+
+.productsSection {
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 20px;
+
+  background: rgba(8, 15, 35, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.productsSection h2 {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+.productCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.productCard:last-child {
+  border-bottom: none;
+}
+
+.productCard img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.productCard h3 {
+  color: white;
+  margin-bottom: 6px;
+}
+
+.productCard p {
+  color: #94a3b8;
+}
+
+.productsSection {
+  margin-top: 30px;
+  border-radius: 20px;
+
+  background: rgba(8, 15, 35, 0.9);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+
+  overflow: hidden;
+
+  transition:
+    max-height 0.5s ease,
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    padding 0.4s ease;
+
+  transform-origin: top;
+}
+
+.show {
+  max-height: 1000px;
+  opacity: 1;
+  transform: translateY(0);
+
+  padding: 25px;
+  margin-top: 30px;
+}
+
+.hide {
+  max-height: 0;
+  opacity: 0;
+
+  padding: 0 25px;
+  margin-top: 0;
+
+  transform: translateY(-10px);
+
+  border: none;
+}
+
+.productCard span {
+  color: white;
+  font-weight: 600;
+}
+
+.continueBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 35px auto 0;
+
+  padding: 16px 40px;
+
+  border-radius: 999px;
+
+  background: transparent;
+  border: 2px solid #7c3aed;
+
+  color: #b892ff;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.continueBtn:hover {
+  background: #7c3aed;
+  color: white;
+}
+
+@media (max-width: 992px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .orderCard {
+    padding: 25px;
+  }
+
+  .orderCard h1 {
+    font-size: 2rem;
+  }
+
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .productCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .deliveryBanner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .successIcon {
+    width: 90px;
+    height: 90px;
+    font-size: 42px;
+  }
+
+  .orderCard h1 {
+    font-size: 1.7rem;
+  }
+
+  .viewOrderBtn,
+  .continueBtn {
+    width: 100%;
+  }
+}
