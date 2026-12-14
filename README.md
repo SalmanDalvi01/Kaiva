@@ -1,6 +1,6 @@
 KAIVA
 
-KAIVA is a modern electronics e-commerce web application built with React and DummyJSON API.
+KAIVA is a frontend-only modern electronics e-commerce web application built with React and DummyJSON API.
  
  The platform allows users to browse electronic products, search products, apply filters, manage a shopping cart and wishlist, place orders, and view product information through a clean and modern user interface.
 
