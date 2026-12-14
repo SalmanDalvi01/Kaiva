@@ -12,6 +12,7 @@ import ErrorState from "../components/ErrorState";
 import NotFoundState from "../components/NotFoundState";
 import LoadingState from "../components/LoadingState";
 import Wishlist from "./Wishlist";
+import { getDisplayPrice } from "../utils/priceFormatter";
 
 function Home() {
 
@@ -90,7 +91,7 @@ function Home() {
   // Filtering Logic
   const searchTerm = (searchParams.get("search") || "").toLowerCase();
   const category = (searchParams.get("category") || "all").toLowerCase();
-  const price = Number(searchParams.get("price")) || 2000;
+  const price = Number(searchParams.get("price")) || 300000;
   const sort = searchParams.get("sort") || "default";
 
 
@@ -99,7 +100,7 @@ function Home() {
       product.title.toLowerCase().includes(searchTerm) &&
       (category === "all" ||
         product.category.toLowerCase().includes(category)) &&
-      product.price <= price
+      getDisplayPrice(product) <= price
     );
   });
 
@@ -108,9 +109,9 @@ function Home() {
   let SortedProducts = [...filteredProducts];
 
   if (sort === "lowtohigh") {
-    SortedProducts.sort((a, b) => a.price - b.price);
+    SortedProducts.sort((a, b) => getDisplayPrice(a) - getDisplayPrice(b));
   } else if (sort === "hightolow") {
-    SortedProducts.sort((a, b) => b.price - a.price);
+    SortedProducts.sort((a, b) => getDisplayPrice(b) - getDisplayPrice(a));
   }
 
 
@@ -140,7 +141,7 @@ function Home() {
         setSearchParams({
           search: "",
           category: "all",
-          price: 2000,
+          price: 300000,
           sort: "default",
           page: 1,
         })
@@ -197,13 +198,15 @@ function Home() {
               category,
               price: e.target.value,
               sort,
+              page: 1,
             })
           }>
-            <option value="all">Price Range</option>
-            <option value="500">Under ₹500</option>
-            <option value="1000">Under ₹1000</option>
-            <option value="1500">Under ₹1500</option>
-            <option value="2000">Under ₹2000</option>
+            <option value="300000">Price Range</option>
+            <option value="5000">Under ₹5,000</option>
+            <option value="10000">Under ₹10,000</option>
+            <option value="25000">Under ₹25,000</option>
+            <option value="50000">Under ₹50,000</option>
+            <option value="100000">Under ₹1,00,000</option>
           </select>
 
           <select
