@@ -6,11 +6,14 @@ import CartContext from "../context/CartContext";
 import WishlistContext from "../context/WishlistContext";
 import OrderContext from "../context/OrderContext";
 import ProfileContext from "../context/ProfileContext";
+import toast from "react-hot-toast";
+import useAuth from "../context/useAuth";
 import style from "../styles/Profile.module.css";
 
 function Profile() {
   const navigate = useNavigate();
 
+  const { currentUser, logout } = useAuth();
   const { cartItems } = useContext(CartContext);
   const { wishlistItems } = useContext(WishlistContext);
   const [isEditing, setIsEditing] = useState(false);
@@ -27,18 +30,25 @@ function Profile() {
     });
   };
 
-  const handleEditProfile = () => {
-    setIsEditing(!isEditing);
+  const handleLogout = () => {
+    logout();
+    toast.success("Logged Out Successfully");
+    navigate("/login");
   };
 
+  
   const handleImageChange = (e) => {
     const file = e.target.files[0];
 
-    if (file) {
-      setProfileImage(
-        URL.createObjectURL(file)
-      );
+    if(!file) return 
+
+    const reader = new FileReader();
+
+    reader.onloadend = () => {
+      setProfileImage(reader.result);
     }
+
+     reader.readAsDataURL(file);
   };
 
   return (
@@ -79,10 +89,12 @@ function Profile() {
             </button>
 
             <button
-              className={style.logoutBtn} >
+            className={style.logoutBtn}
+            onClick={handleLogout}>
               <FaSignOutAlt />
               Logout
             </button>
+
           </div>
 
 
@@ -126,35 +138,18 @@ function Profile() {
                 </div>
 
                 <div>
-                  <h2>
-                    {profileData.name}
-                  </h2>
+                 <h2>
+                  {currentUser?.name}
+                </h2>
+                
+                <p>
+                  {currentUser?.email}
+                </p>
 
-                  <p>
-                    {profileData.email}
-                  </p>
                 </div>
 
               </div>
 
-              <button
-                className={style.editBtn}
-                onClick={
-                  handleEditProfile
-                }
-              >
-                {isEditing ? (
-                  <>
-                    <FaSave />
-                    Save Profile
-                  </>
-                ) : (
-                  <>
-                    <FaEdit />
-                    Edit Profile
-                  </>
-                )}
-              </button>
             </div>
 
 
@@ -174,7 +169,7 @@ function Profile() {
                   />
                 ) : (
                   <p>
-                    {profileData.name}
+                    {currentUser?.name}
                   </p>
                 )}
               </div>
@@ -193,7 +188,7 @@ function Profile() {
                   />
                 ) : (
                   <p>
-                    {profileData.email}
+                    {currentUser?.email}
                   </p>
                 )}
               </div>

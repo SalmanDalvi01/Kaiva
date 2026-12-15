@@ -1,7 +1,7 @@
 .profileContainer {
   min-height: 100vh;
   background: #050b14;
-  padding: 25px 15px;
+  padding: 90px 15px 25px;
 }
 
 .profileWrapper {
@@ -115,26 +115,6 @@
   font-size: 0.9rem;
 }
 
-.editBtn {
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  background: #7c3aed;
-  color: white;
-
-  padding: 10px 18px;
-
-  border-radius: 10px;
-
-  transition: all 0.3s ease;
-}
-
-.editBtn:hover {
-  transform: translateY(-2px);
-}
 
 .infoCard {
   margin-top: 18px;
@@ -277,10 +257,6 @@
     max-width: 100%;
   }
 
-  .editBtn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 

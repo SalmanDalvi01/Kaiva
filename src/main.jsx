@@ -6,6 +6,7 @@ import CartProvider from './context/CartProvider.jsx'
 import WishlistProvider from './context/WishlistProvider.jsx'
 import OrderProvider from './context/OrderProvider.jsx';
 import ProfileProvider from './context/ProfileProvider.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 import App from './App.jsx'
 import './index.css'
 
@@ -16,8 +17,10 @@ createRoot(document.getElementById('root')).render(
   <WishlistProvider>
     <OrderProvider>
       <ProfileProvider>
-        <App />
-        <Toaster position="bottom-center"/>
+        <AuthProvider>
+          <App />
+          <Toaster position="bottom-center"/>
+        </AuthProvider>
       </ProfileProvider>
     </OrderProvider>
   </WishlistProvider>

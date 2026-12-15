@@ -7,6 +7,7 @@ import { useParams } from 'react-router-dom'
 import { useContext } from 'react';
 import CartContext from '../context/CartContext';
 import { useNavigate } from 'react-router-dom';
+import { getDisplayPrice } from "../utils/priceFormatter";
 import style from "../styles/ProductDetails.module.css";
 
 function ProductDetails() {
@@ -147,14 +148,12 @@ function ProductDetails() {
         </div>
 
         <div className={style.priceSection}>
-          <h2>₹{product?.price}</h2>
+          <h2>₹{getDisplayPrice(product).toLocaleString("en-IN")}</h2>
 
           <span className={style.oldPrice}>
-            ₹
-            {(
-              product?.price /
-              (1 - product?.discountPercentage / 100)
-            ).toFixed(0)}
+             ₹{Math.round(getDisplayPrice(product) /
+             (1 - product?.discountPercentage / 100)
+             ).toLocaleString("en-IN")}
           </span>
 
           <span className={style.discount}>

@@ -52,6 +52,8 @@ function Home() {
         ];
 
         setProducts(allProducts);
+        console.log(smartphones);
+        
         setLoading(false);
       } catch (error) {
         setError(true);
@@ -256,6 +258,7 @@ function Home() {
               page: index + 1,
             });
           }}
+          
           className={currentPage === index + 1
             ? style.activePage : ""}
           >

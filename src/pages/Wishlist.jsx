@@ -5,6 +5,7 @@ import WishlistContext from "../context/WishlistContext";
 import { useNavigate } from "react-router-dom";
 import { FaHeart } from "react-icons/fa";
 import CartContext from "../context/CartContext";
+import { getDisplayPrice } from "../utils/priceFormatter";
 
 function Wishlist() {
   const { wishlistItems, removeFromWishlist } = useContext(WishlistContext);
@@ -82,7 +83,7 @@ if (wishlistItems.length === 0) {
 
                 <p>{item.category}</p>
 
-                <h4>₹{item.price}</h4>
+                <h4>₹{getDisplayPrice(item).toLocaleString("en-IN")}</h4>
 
                 <div className={style.buttonGroup}>
                   <button className={style.cartBtn} onClick={() => addToCart(item , 1)}>

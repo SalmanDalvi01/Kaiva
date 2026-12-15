@@ -2,35 +2,44 @@ import React, { useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {FaCheck,FaBox,FaRupeeSign,FaCalendarAlt,FaCreditCard,FaTruck,FaEye,} from "react-icons/fa";
 import Navbar from "../components/Navbar";
-import style from "../styles/OrderPage.module.css";
 import { useContext } from "react";
 import OrderContext from "../context/OrderContext";
+import style from "../styles/OrderPage.module.css";
 
 function OrderPage() {
+
   const [showOrder, setShowOrder] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const { cartItems = [], totalPrice = 0 } = location.state || {};
+  const { cartItems = [], totalPrice = 0 , orderNumber ,  } = location.state || {};
   const { addOrder } = useContext(OrderContext);
 
-  const orderNumber = useMemo(() => {
-    return `#KA-${Math.floor(1000 + Math.random() * 9000)}`;
-  }, []);
+  
+  if (cartItems.length === 0) {
+  return (
+    <>
+      <Navbar />
 
-  const deliveryMessages = [
-    "Your order will be delivered within 2-3 business days.",
-    "Expected delivery within 3-5 business days.",
-    "Package arrives in 2-4 business days.",
-    "Fast delivery expected within 4-6 business days.",
-    "Your items are being prepared for shipment.",
-    "Delivery scheduled within the next few days.",
-  ];
+      <div className={style.orderContainer}>
+        <div className={style.orderCard}>
+          <h1>No Order Found</h1>
 
-  const randomMessage = useMemo(() => {
-    return deliveryMessages[
-      Math.floor(Math.random() * deliveryMessages.length)
-    ];
-  }, []);
+          <p>
+            You have not placed any order yet.
+          </p>
+
+          <button
+            className={style.continueBtn}
+            onClick={() => navigate("/")}
+          >
+            Start Shopping
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
 
   return (
     <>
@@ -45,6 +54,7 @@ function OrderPage() {
           <h1>Order Placed Successfully!</h1>
 
           <p>Thank you for shopping with KAIVA. Your order has been placed.</p>
+
 
           <div className={style.summaryGrid}>
             <div>
@@ -68,7 +78,7 @@ function OrderPage() {
             <div>
               <FaCalendarAlt />
               <h4>Delivery Estimate</h4>
-              <p>2-5 Days</p>
+              <p>{cartItems[0]?.shippingInformation}</p>
             </div>
 
             <div>
@@ -80,7 +90,7 @@ function OrderPage() {
 
           <div className={style.deliveryBanner}>
             <FaTruck />
-            <span>{randomMessage}</span>
+            <span>{cartItems[0]?.shippingInformation}</span>
           </div>
 
           <button
