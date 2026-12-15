@@ -16,12 +16,12 @@ createRoot(document.getElementById('root')).render(
 <CartProvider>
   <WishlistProvider>
     <OrderProvider>
-      <ProfileProvider>
-        <AuthProvider>
-          <App />
-          <Toaster position="bottom-center"/>
-        </AuthProvider>
+      <AuthProvider>
+        <ProfileProvider>
+         <App />
+         <Toaster position="bottom-center"/>
       </ProfileProvider>
+      </AuthProvider>
     </OrderProvider>
   </WishlistProvider>
 </CartProvider>

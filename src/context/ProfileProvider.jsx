@@ -1,12 +1,16 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import ProfileContext from "./ProfileContext";
+import useAuth from "./useAuth";
 
 function ProfileProvider({ children }) {
-  const [profileData, setProfileData] = useState({
-    name: "Salman Dalvi",
-    email: "salmandalvi185@gmail.com",
-  });
+
+const { currentUser } = useAuth();
+
+const [profileData, setProfileData] = useState({
+  name: currentUser?.name || "",
+  email: currentUser?.email || "",
+});
 
   const [profileImage, setProfileImage] = useState(() => {
     return localStorage.getItem("kaiva_profile_image") || null;
