@@ -1,17 +1,27 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import useAuth from "./useAuth";
 import CartContext from "./CartContext";
 
 function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState(() => {
-    const savedCart = localStorage.getItem("kaiva_cart");
-    return savedCart ? JSON.parse(savedCart) : [];
-  });
+
+  const { currentUser } = useAuth();
+  const [cartItems, setCartItems] = useState([]);
+
+  const cartKey = currentUser ? `kaiva_cart_${currentUser.email}`: "kaiva_cart_guest";
 
   useEffect(() => {
-    localStorage.setItem("kaiva_cart", JSON.stringify(cartItems));
-  }, [cartItems]);
+  const savedCart = localStorage.getItem(cartKey);
+
+  setCartItems(savedCart ? JSON.parse(savedCart) : []);
+}, [cartKey]);
+
+
+
+  useEffect(() => {
+    localStorage.setItem(cartKey, JSON.stringify(cartItems));
+  }, [cartItems,cartKey]);
   
 
   function addToCart(product, quantity = 1) {

@@ -14,8 +14,8 @@ function App() {
   return (
     <>
       <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/product/:id" element={<ProductDetails />} />
+      <Route path="/" element={<ProtectedRoutes> <Home /> </ProtectedRoutes>} />
+      <Route path="/product/:id" element={<ProtectedRoutes> <ProductDetails /> </ProtectedRoutes>} />
       <Route path="/cart" element={<ProtectedRoutes> <Cart /> </ProtectedRoutes>} />
       <Route path="/wishlist" element={<ProtectedRoutes> <Wishlist /> </ProtectedRoutes>} />
       <Route path="/login" element={<Login />} />

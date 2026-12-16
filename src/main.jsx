@@ -13,18 +13,18 @@ import './index.css'
 createRoot(document.getElementById('root')).render(
 
 <BrowserRouter>
-<CartProvider>
-  <WishlistProvider>
-    <OrderProvider>
-      <AuthProvider>
-        <ProfileProvider>
-         <App />
-         <Toaster position="bottom-center"/>
-      </ProfileProvider>
-      </AuthProvider>
-    </OrderProvider>
-  </WishlistProvider>
-</CartProvider>
+  <AuthProvider>
+    <CartProvider>
+      <WishlistProvider>
+        <OrderProvider>
+          <ProfileProvider>
+            <App />
+            <Toaster position="bottom-center"/>
+          </ProfileProvider>
+        </OrderProvider>
+      </WishlistProvider>
+    </CartProvider>
+  </AuthProvider>
 </BrowserRouter>
   
 )

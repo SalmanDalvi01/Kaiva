@@ -9,7 +9,13 @@ function Navbar({ showLinks = true }) {
   const [searchPage, setSearchPage] = useState("");
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
-  const pages = {home: "/",wishlist: "/wishlist",cart: "/cart",order: "/order",profile: "/profile",};
+  const pages = {
+    home: "/",
+    wishlist: "/wishlist",
+    cart: "/cart",
+    order: "/order",
+    profile: "/profile",
+  };
 
   return (
     <nav className={styles.navbar}>
@@ -65,22 +71,11 @@ function Navbar({ showLinks = true }) {
           <i className="fa-solid fa-moon"></i>
         </button>
 
-        {isAuthenticated ? (
-          <div>
-            <NavLink to="/profile" className={styles.profileLink}>
-              <i className="fa-solid fa-circle-user"></i>
-            </NavLink>
-          </div>
-        ) : (
-          <div>
-            <NavLink
-              to={isAuthenticated ? "/profile" : "/login"}
-              className={styles.profileLink}
-            >
-              <i className="fa-solid fa-circle-user"></i>
-            </NavLink>
-          </div>
-        )}
+        <div>
+          <NavLink to="/profile" className={styles.profileLink}>
+            <i className="fa-solid fa-circle-user"></i>
+          </NavLink>
+        </div>
       </div>
     </nav>
   );

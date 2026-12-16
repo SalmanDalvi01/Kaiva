@@ -1,19 +1,34 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
+import useAuth from "./useAuth";
 import WishlistContext from "./WishlistContext";
 
 function WishlistProvider({ children }) {
-  const [wishlistItems, setWishlistItems] = useState(() => {
-    const savedWishlist = localStorage.getItem("kaiva_wishlist");
 
-    return savedWishlist ? JSON.parse(savedWishlist) : [];
-  });
+  const { currentUser } = useAuth();
+  const [wishlistItems, setWishlistItems] = useState([]);
+  const wishlistKey = currentUser ? `kaiva_wishlist_${currentUser.email}` : "kaiva_wishlist_guest";
+
+  
+  useEffect(() => {
+    const savedWishlist = localStorage.getItem(wishlistKey);
+    
+    setWishlistItems(
+      savedWishlist ? JSON.parse(savedWishlist) : []
+    );
+  }, [wishlistKey]);
+  
 
   useEffect(() => {
-    localStorage.setItem("kaiva_wishlist", JSON.stringify(wishlistItems));
-  }, [wishlistItems]);
+  localStorage.setItem(
+    wishlistKey,
+    JSON.stringify(wishlistItems)
+  );
+}, [wishlistItems, wishlistKey]);
+  
 
+  
   function addToWishlist(product) {
     const existingProduct = wishlistItems.find(
       (item) => item.id === product.id,
