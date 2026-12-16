@@ -1,32 +1,62 @@
-KAIVA
+# KAIVA – Modern Electronics E-Commerce Store
 
-KAIVA is a frontend-only modern electronics e-commerce web application built with React and DummyJSON API.
- 
- The platform allows users to browse electronic products, search products, apply filters, manage a shopping cart and wishlist, place orders, and view product information through a clean and modern user interface.
+**Smarter Tech. Brighter Life.**
 
- Features
-Product Browsing
-Search & Filters
-Product Details
-Shopping Cart
-Wishlist
-Order Management
-User Profile
-Pagination
-Loading & Error Handling
+KAIVA is a modern electronics e-commerce web application built using React and Vite. It allows users to explore electronic products, search and filter items, manage their cart and wishlist, place orders, and manage their accounts.
 
-Tech Stack
-React
-React Router DOM
-Context API
-CSS Modules
-React Hot Toast
-DummyJSON API
+## Features
 
+- Product browsing using DummyJSON API.
+- Search, category filtering, price filtering and sorting.
+- Dynamic product details and related products.
+- Shopping cart with quantity management.
+- Wishlist management.
+- User registration and login.
+- Protected routes and session persistence.
+- Profile and order management.
+- LocalStorage data persistence.
+- Order confirmation emails using EmailJS.
+- Responsive user interface and toast notifications.
 
-Project Flow
-Home → Product Details → Cart / Wishlist → Order Page → Profile
+## Technologies Used
 
+- React.js
+- Vite
+- JavaScript
+- React Router DOM
+- Context API
+- CSS Modules
+- LocalStorage
+- DummyJSON API
+- EmailJS
+- react-hot-toast
+- Vercel
 
-Author
-Salman Dalvi
+## Installation
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd KAIVA
+npm install
+npm run dev
+```
+
+Open the local URL provided by Vite to access the application.
+
+## Application Flow
+
+Register → Login → Explore Products → Search & Filter → View Product Details → Add to Wishlist / Cart → Place Order → View My Orders → Manage Profile → Logout.
+
+## Data Persistence
+
+LocalStorage is used to maintain user sessions, registered accounts, cart data, and wishlist data across page refreshes.
+
+## Author
+
+**Salman Dalvi**
+
+Frontend Developer | React Developer
+
+---
+
+**KAIVA – Smarter Tech. Brighter Life.**

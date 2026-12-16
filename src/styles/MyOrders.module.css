@@ -1,0 +1,163 @@
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: #0f0f1a;
+  color: white;
+}
+
+.heading {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #a855f7;
+}
+
+.orderCard {
+  background: #171728;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.orderInfo {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+
+.productCard {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  margin-top: 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-3px);
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+.productCard img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.viewBtn {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.viewBtn:hover {
+  background: #7c3aed;
+}
+
+.emptyState {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+
+.emptyState {
+  max-width: 500px;
+  margin: 6rem auto;
+  text-align: center;
+  padding: 2rem;
+  background: #171728;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+.emptyState h1 {
+  color: #a855f7;
+  margin-bottom: 1rem;
+}
+
+.emptyState p {
+  color: #cfcfcf;
+  line-height: 1.6;
+}
+
+.shopBtn {
+  display: block;
+  margin: 2rem auto;
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem 1.4rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.shopBtn:hover {
+  background: #7c3aed;
+  transform: translateY(-2px);
+}
+
+
+.deleteBtn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.deleteBtn:hover {
+  background: #ef4444;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
+
+.orderActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.orderActions .deleteBtn {
+  margin: 10px 0 0;
+}
+
+.orderActions .shopBtn {
+  margin: 10px auto 0;
+}

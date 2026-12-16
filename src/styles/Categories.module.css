@@ -19,9 +19,9 @@
 
 .categoryCard{
   flex: none;
-  height: 220px;
-  width: 220px;
-  padding: 20px;
+  height: 225px;
+  width: 225px;
+  padding: 22px;
   background-color: #131c31;
   border: 1px solid #2f3b61;
   border-radius: 16px;
@@ -61,7 +61,7 @@
 
 .smartphoneImg
 {
-  transform: scale(1.02) !important;
+  transform: scale(1.01) !important;
 }
 
 .laptopImg

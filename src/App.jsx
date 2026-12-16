@@ -8,6 +8,7 @@ import Profile from './pages/Profile'
 import Register from './pages/Register'
 import Wishlist from './pages/Wishlist'
 import OrderPage from './pages/OrderPage'
+import MyOrders from './pages/MyOrders';
 import ProtectedRoutes from "./routes/ProtectedRoutes";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/profile" element={<ProtectedRoutes> <Profile /> </ProtectedRoutes>} />
       <Route path="/order" element={<ProtectedRoutes> <OrderPage /> </ProtectedRoutes>} />
+      <Route path="/my-orders" element={<ProtectedRoutes> <MyOrders /> </ProtectedRoutes>} />
     </Routes>
 
     </>

@@ -50,8 +50,8 @@ function Footer() {
               <h3>Follow Us</h3>
 
               <div className={style.socialIcons}>
-                <a href="https://www.instagram.com/" target="_blank"> <img src={instagram} alt="instagram" /></a>
-                <a href="https://github.com/" target="_blank"> <img src={github} alt="github" /></a>
+                <a href="https://www.instagram.com/dalvisalman1/" target="_blank"> <img src={instagram} alt="instagram" /></a>
+                <a href="https://github.com/SalmanDalvi01" target="_blank"> <img src={github} alt="github" /></a>
                 <a href="https://www.linkedin.com/in/salman-dalvi-a25180456/" target="_blank"> <img src={linkdin} alt="linkdin" /></a>
               </div>
               

@@ -184,6 +184,7 @@ function Cart() {
                 addOrder({
                   cartItems,
                   totalPrice: TotalPrice,
+                  date: new Date().toLocaleDateString("en-IN"),
                 });
 
                 const orderNumber = `#KA-${Math.floor(

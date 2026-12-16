@@ -12,7 +12,7 @@ function OrderPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { cartItems = [], totalPrice = 0 , orderNumber ,  } = location.state || {};
-  const { addOrder } = useContext(OrderContext);
+  const {orders} = useContext(OrderContext);
 
   
   if (cartItems.length === 0) {

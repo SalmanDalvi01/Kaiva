@@ -65,7 +65,7 @@ function Profile() {
             </button>
 
             <button
-              onClick={() => navigate("/order")}
+              onClick={() => navigate("/my-orders")}
               className={style.menuBtn}
             >
               <FaClipboardList />

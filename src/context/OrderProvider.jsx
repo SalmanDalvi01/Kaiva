@@ -1,13 +1,25 @@
 import { useState , useEffect } from "react";
 import OrderContext from "./OrderContext";
+import useAuth from "./useAuth";
 
 function OrderProvider({ children }) {
 
-  const [orders, setOrders] = useState(() => {
-  const savedOrders = localStorage.getItem("kaiva_orders");
+  const { currentUser } = useAuth();
+  
+  const ordersKey = currentUser
+  ? `kaiva_orders_${currentUser.email}`
+  : "kaiva_orders_guest";
 
-  return savedOrders ? JSON.parse(savedOrders) : [];
-});
+  const [orders, setOrders] = useState([]);
+
+  useEffect(() => {
+  const savedOrders = localStorage.getItem(ordersKey);
+
+  setOrders(
+    savedOrders ? JSON.parse(savedOrders) : []
+  );
+}, [ordersKey]);
+
 
   const addOrder = (orderData) => {
     setOrders((prevOrders) => [
@@ -16,18 +28,32 @@ function OrderProvider({ children }) {
     ]);
   };
 
+  const removeOrder = (indexToRemove) => {
+  setOrders(
+    orders.filter(
+      (_, index) => index !== indexToRemove
+    )
+  );
+};
+
+const clearOrders = () => {
+  setOrders([]);
+};
+
   useEffect(() => {
   localStorage.setItem(
-    "kaiva_orders",
+    ordersKey,
     JSON.stringify(orders)
   );
-}, [orders]);
+}, [orders,ordersKey]);
 
   return (
     <OrderContext.Provider
       value={{
         orders,
         addOrder,
+        removeOrder,
+        clearOrders
       }}
     >
       {children}
