@@ -43,7 +43,8 @@ function MyOrders() {
 
         {orders.map((order, index) => (
           <div key={index} className={style.orderCard}>
-            <h3>Order #{index + 1}</h3>
+            
+            <h3>{order.orderNumber || `Order #${index + 1}`}</h3>
 
             <div className={style.orderInfo}>
               <p>Total Items: {order.cartItems.length}</p>

@@ -181,15 +181,14 @@ function Cart() {
             <button
               className={style.checkoutBtn}
               onClick={async () => {
+                const orderNumber = `#KA-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+
                 addOrder({
                   cartItems,
                   totalPrice: TotalPrice,
+                  orderNumber,
                   date: new Date().toLocaleDateString("en-IN"),
                 });
-
-                const orderNumber = `#KA-${Math.floor(
-                  1000 + Math.random() * 9000,
-                )}`;
 
                 navigate("/order", {
                   state: {
@@ -199,14 +198,12 @@ function Cart() {
                   },
                 });
 
-                
                 await sendOrderEmail(
                   customerEmail,
                   orderNumber,
                   cartItems,
                   TotalPrice,
                 );
-
               }}
             >
               Proceed to Checkout →

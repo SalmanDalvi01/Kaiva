@@ -1,24 +1,23 @@
-import { useState , useEffect } from "react";
+import { useState, useEffect } from "react";
 import OrderContext from "./OrderContext";
 import useAuth from "./useAuth";
 
-function OrderProvider({ children }) {
 
-  const { currentUser } = useAuth();
-  
-  const ordersKey = currentUser
-  ? `kaiva_orders_${currentUser.email}`
-  : "kaiva_orders_guest";
+function UserOrdersProvider({ children, ordersKey }) {
 
-  const [orders, setOrders] = useState([]);
+  const [orders, setOrders] = useState(() => {
+    const savedOrders = localStorage.getItem(ordersKey);
+
+    return savedOrders ? JSON.parse(savedOrders) : [];
+  });
+
 
   useEffect(() => {
-  const savedOrders = localStorage.getItem(ordersKey);
-
-  setOrders(
-    savedOrders ? JSON.parse(savedOrders) : []
-  );
-}, [ordersKey]);
+    localStorage.setItem(
+      ordersKey,
+      JSON.stringify(orders)
+    );
+  }, [orders, ordersKey]);
 
 
   const addOrder = (orderData) => {
@@ -28,24 +27,20 @@ function OrderProvider({ children }) {
     ]);
   };
 
+
   const removeOrder = (indexToRemove) => {
-  setOrders(
-    orders.filter(
-      (_, index) => index !== indexToRemove
-    )
-  );
-};
+    setOrders((prevOrders) =>
+      prevOrders.filter(
+        (_, index) => index !== indexToRemove
+      )
+    );
+  };
 
-const clearOrders = () => {
-  setOrders([]);
-};
 
-  useEffect(() => {
-  localStorage.setItem(
-    ordersKey,
-    JSON.stringify(orders)
-  );
-}, [orders,ordersKey]);
+  const clearOrders = () => {
+    setOrders([]);
+  };
+
 
   return (
     <OrderContext.Provider
@@ -53,12 +48,33 @@ const clearOrders = () => {
         orders,
         addOrder,
         removeOrder,
-        clearOrders
+        clearOrders,
       }}
     >
       {children}
     </OrderContext.Provider>
   );
 }
+
+
+function OrderProvider({ children }) {
+
+  const { currentUser } = useAuth();
+
+  const ordersKey = currentUser
+    ? `kaiva_orders_${currentUser.email}`
+    : "kaiva_orders_guest";
+
+
+  return (
+    <UserOrdersProvider
+      key={ordersKey}
+      ordersKey={ordersKey}
+    >
+      {children}
+    </UserOrdersProvider>
+  );
+}
+
 
 export default OrderProvider;
