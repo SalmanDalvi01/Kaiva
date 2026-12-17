@@ -17,7 +17,8 @@ import { sendOrderEmail } from "../utils/sendOrderEmail";
 import style from "../styles/Cart.module.css";
 
 function Cart() {
-  const { cartItems, removeFromCart, increaseQuantity, decreaseQuantity } =
+
+  const { cartItems, removeFromCart,setCartItems ,increaseQuantity, decreaseQuantity } =
     useContext(CartContext);
   const { addOrder } = useContext(OrderContext);
 
@@ -181,18 +182,23 @@ function Cart() {
             <button
               className={style.checkoutBtn}
               onClick={async () => {
-                const orderNumber = `#KA-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+
+                const purchasedItems = cartItems.map((items) => ({...items}));
+
+                const orderNumber = `KA-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
                 addOrder({
-                  cartItems,
+                  cartItems: purchasedItems,
                   totalPrice: TotalPrice,
                   orderNumber,
                   date: new Date().toLocaleDateString("en-IN"),
                 });
 
+                setCartItems([]);
+
                 navigate("/order", {
                   state: {
-                    cartItems,
+                    cartItems: purchasedItems,
                     totalPrice: TotalPrice,
                     orderNumber,
                   },
@@ -201,7 +207,7 @@ function Cart() {
                 await sendOrderEmail(
                   customerEmail,
                   orderNumber,
-                  cartItems,
+                  purchasedItems,
                   TotalPrice,
                 );
               }}

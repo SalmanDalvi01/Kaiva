@@ -17,25 +17,41 @@ function Login() {
 
   const from = location.state?.from?.pathname || "/";
 
+  
   function handleSubmit(e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (!email || !password) {
-      toast.error("Please fill all fields");
-      return;
-    }
+  const userEmail = email.trim();
 
-    const result = login(email, password);
-
-    if (!result.success) {
-      toast.error(result.message);
-      return;
-    }
-
-    toast.success("Login Successful");
-
-    navigate(from, { replace: true });
+  if (!userEmail) {
+    toast.error("Please enter your email");
+    return;
   }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(userEmail)) {
+    toast.error("Please enter a valid email address");
+    return;
+  }
+
+
+  if (!password) {
+    toast.error("Please enter your password");
+    return;
+  }
+
+  const result = login(userEmail, password);
+
+  if (!result.success) {
+    toast.error(result.message);
+    return;
+  }
+
+  toast.success("Login Successful");
+
+  navigate(from, { replace: true });
+}
 
 
   return (

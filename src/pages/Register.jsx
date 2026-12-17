@@ -24,39 +24,87 @@ function Register() {
     });
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
 
-    if (
-      !formData.name ||
-      !formData.email ||
-      !formData.password ||
-      !formData.confirmPassword
-    ) {
-      toast.error("Please fill all fields");
-      return;
-    }
+function handleSubmit(e) {
+  e.preventDefault();
 
-    if (formData.password !== formData.confirmPassword) {
-      toast.error("Passwords do not match");
-      return;
-    }
+  const name = formData.name.trim();
+  const email = formData.email.trim();
+  const password = formData.password;
+  const confirmPassword = formData.confirmPassword;
 
-    const result = register({
-      name: formData.name,
-      email: formData.email,
-      password: formData.password,
-    });
 
-    if (!result.success) {
-      toast.error(result.message);
-      return;
-    }
-
-    toast.success("Registration Successful");
-
-    navigate("/login");
+  if (!name) {
+    toast.error("Please enter your full name");
+    return;
   }
+
+  if (name.length < 2 || name.length > 50) {
+    toast.error("Name must be between 2 and 50 characters");
+    return;
+  }
+
+
+  const nameRegex = /^\p{L}+(?:[ '\u2019-]\p{L}+)*$/u;
+
+  if (!nameRegex.test(name)) {
+    toast.error("Name can only contain letters, spaces, hyphens and apostrophes");
+    return;
+  }
+
+  if (!email) {
+    toast.error("Please enter your email");
+    return;
+  }
+
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email)) {
+    toast.error("Please enter a valid email address");
+    return;
+  }
+
+
+  if (!password) {
+    toast.error("Please enter your password");
+    return;
+  }
+
+
+  if (password.length < 8 || password.length > 64) {
+    toast.error("Password must be between 8 and 64 characters");
+    return;
+  }
+
+
+  if (!confirmPassword) {
+    toast.error("Please confirm your password");
+    return;
+  }
+
+
+  if (password !== confirmPassword) {
+    toast.error("Passwords do not match");
+    return;
+  }
+
+
+  const result = register({
+    name,
+    email,
+    password,
+  });
+
+  if (!result.success) {
+    toast.error(result.message);
+    return;
+  }
+
+  toast.success("Registration Successful");
+
+  navigate("/login");
+}
 
   return (
     <div
